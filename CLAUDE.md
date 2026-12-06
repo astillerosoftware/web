@@ -20,6 +20,7 @@ index.html                 portada (CSS en <style> dentro; JS en js/portada.js)
 js/portada.js              toda la lógica de la portada (menú, tema, aviso de novedades, pestañas de las apps, configurador, formulario)
 js/tema.js                 aplica el tema claro/oscuro guardado antes de pintar (se carga en <head>)
 paginas.css                estilos comunes de las páginas interiores
+comun.css + js/comun.js    comunes a portada y páginas de apps: botón flotante de WhatsApp y decoración de Navidad
 cuaderna/ cucharon/ singladura/   página propia de cada app (enlazan a la app en su subdominio *.astillerosoftware.es)
 cuaderna/cuaderna.mp4 + video-portada.jpg   vídeo de 1 minuto (copia del de cuaderna.astillerosoftware.es/bienvenida/; si cambia allí, copiarlo aquí)
 referencias/<demo>/        webs de demostración (carnes-valdehierro, policlinica-vereda, talleres-biela), cada una con su demo.js
@@ -49,6 +50,11 @@ sitemap.xml robots.txt og.png favicon.svg favicon-firma.png CNAME _redirects
   (servidor de Cuaderna, que reenvía el correo). Ese dominio está en `connect-src`. En pruebas, interceptar la petición para no mandar mensajes reales.
 - **Enlace a Google Play de Cuaderna**: `https://play.google.com/store/apps/details?id=es.astillerosoftware.cuaderna`. Es el botón principal
   en la portada y en `/cuaderna/` (clase `btn-play`, icono de triángulo propio, no el logotipo de Google). El navegador queda como segunda opción.
+- **WhatsApp**: botón flotante `.wa` (enlace `wa.me/34722572351` con un mensaje inicial distinto por página) en la portada y en las
+  páginas de las apps, y el número en la sección de contacto y en el menú móvil de la portada. No va en las demos ni en los textos legales.
+- **Navidad**: `js/comun.js` pone la clase `.navidad` del 1 de diciembre al 6 de enero (se quita sola): guirnalda dorada bajo la cabecera,
+  estrella en el logotipo, destellos dorados en la primera pantalla y felicitación en el pie. Para verla fuera de fechas: `?navidad`.
+  Respeta «reducir movimiento». Página nueva de app = enlazar `/comun.css` y `/js/comun.js` y poner el botón `.wa`.
 - **Fuentes**: se sirven desde `/fuentes` (`fuentes/fuentes.css`), sin Google Fonts. No añadir fuentes externas.
 - **Imagen de Astillero Software** en todo: rojo lacre, tinta azul marino, cuadrícula de plano. Firmar siempre como Astillero Software, nunca con nombres personales.
 - Nada de datos personales de usuarios: las apps no ven la información de nadie, y la web tampoco debe recogerla salvo en el formulario.
