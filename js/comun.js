@@ -11,6 +11,12 @@
 
   document.documentElement.classList.add("navidad");
 
+  /* segundo juego de luces de la guirnalda y guirnalda recogida al bajar */
+  const cab = document.querySelector("header.top");
+  if (cab && !cab.querySelector(".luces-b")) { const l = document.createElement("span"); l.className = "luces-b"; l.setAttribute("aria-hidden", "true"); cab.appendChild(l); }
+  const recoger = () => document.documentElement.classList.toggle("navidad-abajo", scrollY > 80);
+  addEventListener("scroll", recoger, { passive: true }); recoger();
+
   /* felicitación en el pie */
   const pie = document.querySelector("footer");
   if (pie && !pie.querySelector(".felicitacion")) {
@@ -47,7 +53,7 @@
     lienzo.width = ancho * ppp; lienzo.height = alto * ppp;
     lienzo.style.width = ancho + "px"; lienzo.style.height = alto + "px";
     ctx.setTransform(ppp, 0, 0, ppp, 0, 0);
-    const n = Math.round(Math.min(46, ancho / 30));
+    const n = Math.round(Math.min(34, ancho / 40));
     copos = Array.from({ length: n }, () => crear(false));
     color = oro();
   };

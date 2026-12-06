@@ -54,8 +54,10 @@ sitemap.xml robots.txt og.png favicon.svg favicon-firma.png CNAME _redirects
   en la portada y en `/cuaderna/` (clase `btn-play`, icono de triángulo propio, no el logotipo de Google). El navegador queda como segunda opción.
 - **WhatsApp**: botón flotante `.wa` (enlace `wa.me/34722572351` con un mensaje inicial distinto por página) en la portada y en las
   páginas de las apps, y el número en la sección de contacto y en el menú móvil de la portada. No va en las demos ni en los textos legales.
-- **Navidad**: `js/comun.js` pone la clase `.navidad` del 1 de diciembre al 6 de enero (se quita sola): guirnalda dorada bajo la cabecera,
-  estrella en el logotipo, destellos dorados en la primera pantalla y felicitación en el pie. Para verla fuera de fechas: `?navidad`.
+- **Navidad**: `js/comun.js` pone la clase `.navidad` del 1 de diciembre al 6 de enero (se quita sola): guirnalda de pino con lazos, piñas,
+  bolas y luces que parpadean colgando de la cabecera (más fina al bajar) y encima del pie, estrella en el logotipo, destellos dorados en la
+  primera pantalla y felicitación en el pie. La guirnalda está en `navidad/` y se genera con `python3 herramientas/guirnalda.py`
+  (carpeta que no se publica). Para verla fuera de fechas: `?navidad`.
   Respeta «reducir movimiento». Página nueva de app = enlazar `/comun.css` y `/js/comun.js` y poner el botón `.wa`.
 - **Precio orientativo**: «Webs desde 39 €/mes» tras los servicios de la portada, con letra pequeña (orientativo, IVA no incluido,
   puede variar en ofertas promocionales y acuerdos con empresas colaboradoras). No nombrar colaboradores en la web.
