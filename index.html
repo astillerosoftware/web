@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://images.unsplash.com; connect-src 'self' https://cuaderna-jam-gwhugrdqcub6e9ba.swedencentral-01.azurewebsites.net https://cloudflareinsights.com; base-uri 'self'; form-action 'self'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Astillero Software · Diseño web, apps y software a medida</title>
-<meta name="description" content="Estudio de diseño y software: webs, identidad gráfica, aplicaciones y herramientas a medida.">
+<meta name="description" content="Estudio de diseño y software desde la Sierra de Huelva para toda España: webs desde 39 €/mes, identidad gráfica, aplicaciones y herramientas a medida.">
 <link rel="stylesheet" href="/fuentes/fuentes.css">
 <meta name="theme-color" content="#0A1522">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -25,7 +25,9 @@
       "name": "Astillero Software",
       "url": "https://astillerosoftware.es/",
       "image": "https://astillerosoftware.es/og.png",
-      "description": "Estudio de diseño y software: webs, identidad gráfica, aplicaciones y herramientas a medida.",
+      "description": "Estudio de diseño y software desde la Sierra de Huelva para toda España: webs, identidad gráfica, aplicaciones y herramientas a medida.",
+      "address": { "@type": "PostalAddress", "addressRegion": "Huelva", "addressCountry": "ES" },
+      "areaServed": "ES",
       "telephone": "+34 722 57 23 51",
       "email": "hola@astillerosoftware.es",
       "sameAs": ["https://github.com/astillerosoftware"]
@@ -175,6 +177,22 @@ nav.menu a.activo::after{transform:scaleX(1)}
 @keyframes cinta{to{transform:translateX(-50%)}}
 
 /* SERVICIOS */
+/* pruebas de confianza bajo los botones del hero */
+.pruebas{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px 22px;font-size:14px;color:var(--muted)}
+.pruebas li{display:flex;align-items:center;gap:8px}
+.pruebas b{color:var(--fg);font-weight:700}
+.pruebas a{color:inherit;text-decoration:none;display:flex;align-items:center;gap:8px}
+.pruebas a:hover b{color:var(--accent)}
+.pruebas .est{color:#D9A93F;letter-spacing:1px;font-size:13px}
+/* precio orientativo */
+.precio{margin-top:clamp(28px,4vw,40px);display:grid;gap:18px;align-items:center;padding:clamp(22px,3vw,32px);border:1px solid var(--line-strong);border-radius:var(--r);background:linear-gradient(120deg,var(--surface),color-mix(in srgb,var(--accent) 7%,var(--surface)))}
+@media (min-width:860px){.precio{grid-template-columns:minmax(0,1fr) auto}}
+.precio p.desde{color:var(--fg);max-width:none;font:800 clamp(34px,5vw,54px)/1 var(--f-display);text-transform:uppercase;margin:8px 0 10px}
+.precio .desde b{color:var(--accent)}
+.precio .desde span{font-size:.5em;color:var(--muted);font-weight:700}
+.precio .desde sup{font-size:.4em;color:var(--muted);vertical-align:top;margin-left:2px}
+.precio p{color:var(--muted);max-width:60ch;margin:0}
+.letra{margin:12px 2px 0;font-size:11.5px;line-height:1.5;color:var(--faint);max-width:90ch}
 .servicios{display:grid;gap:16px}
 @media (min-width:700px){.servicios{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:1040px){.servicios{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -341,6 +359,25 @@ nav.menu a.activo::after{transform:scaleX(1)}
 .salud .navg-hero::before{background:linear-gradient(180deg,rgba(11,22,38,.2),rgba(11,22,38,.85))}
 .salud .navg-hero strong{font-family:var(--f-body);text-transform:none;letter-spacing:-.02em;font-weight:700;font-size:clamp(22px,3.2vw,36px);line-height:1.05;max-width:14ch}
 .salud .navg-pie{background:#fff}
+.trab-vista.taberna{background:#E9DFCB}
+.taberna .navg{background:#F5EFE3;box-shadow:0 24px 50px -24px rgba(30,42,31,.5)}
+.taberna .navg-barra{background:#E2D8C4}
+.taberna .navg-barra i{background:#C5B9A2}
+.taberna .navg-barra span{background:#FFFDF7;color:#5B6B4E}
+.taberna .navg-cinta{background:#1E2A1F;height:5px}
+.taberna .navg-cab{border-bottom-color:rgba(30,42,31,.14)}
+.taberna .navg-cab b{color:#1E2A1F;font-family:Georgia,serif;font-weight:400;letter-spacing:0;text-transform:none;font-size:17px;display:flex;align-items:center;gap:8px}
+.taberna .navg-cab em{background:#B4512E;border-radius:999px}
+.taberna .navg-hero{background:#1E2A1F;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:end}
+.taberna .navg-hero::before{display:none}
+.taberna .navg-hero p{color:#C89B3C}
+.taberna .navg-hero strong{font-family:Georgia,serif;font-weight:400;text-transform:none;letter-spacing:-.01em;color:#F5EFE3;font-size:clamp(24px,3.4vw,40px);line-height:1;max-width:12ch}
+.taberna .navg-hero strong i{color:#E07A55}
+.taberna .navg-hero img{position:static;width:clamp(64px,9vw,96px);height:auto;aspect-ratio:1;border-radius:8px;z-index:auto;background:#FFFDF7;padding:4px}
+.taberna .navg-pie{background:#F5EFE3}
+.taberna .navg-pie figure{background:#FFFDF7;border:1px solid rgba(30,42,31,.12);border-radius:8px;padding:9px 10px}
+.taberna .navg-pie figcaption{font-family:Georgia,serif;font-weight:400;text-transform:none;letter-spacing:0;color:#1E2A1F;font-size:13px}
+.taberna .navg-pie figcaption small{display:block;font:600 11px/1.2 var(--f-mono);color:#B4512E;margin-top:5px}
 .salud .navg-pie figcaption{font-family:var(--f-body);text-transform:none;letter-spacing:0;font-weight:700;color:#0F1E33}
 .trab-txt ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .trab-txt li{border:1px solid var(--line-strong);border-radius:999px;padding:5px 12px;font-size:13.5px}
@@ -554,6 +591,11 @@ img{max-width:100%}
           <a class="btn btn-1 iman" href="#configurador">Cuéntanos tu proyecto <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           <a class="btn btn-2 iman" href="#proyectos">Ver nuestras apps</a>
         </div>
+        <ul class="pruebas" aria-label="Por qué fiarte de nosotros">
+          <li><a href="https://play.google.com/store/apps/details?id=es.astillerosoftware.cuaderna" target="_blank" rel="noopener"><span class="est" aria-hidden="true">★★★★★</span><span><b>Cuaderna</b> con reseñas de 5 estrellas en Google Play</span></a></li>
+          <li><b>3 apps propias</b><span>que usamos cada día</span></li>
+          <li><b>Respuesta en 1–2 días</b></li>
+        </ul>
       </div>
       <div class="lienzo" aria-label="Plano de formas de un casco que cambia al mover el ratón">
         <canvas id="casco"></canvas>
@@ -622,6 +664,15 @@ img{max-width:100%}
             <ul><li>Actualizaciones de seguridad</li><li>Copias de seguridad</li><li>Pequeñas mejoras cada mes</li><li>Seguimiento de visitas y uso</li><li>Sin permanencia</li></ul></details>
         </article>
       </div>
+      <div class="precio rev">
+        <div>
+          <span class="mono">Precio orientativo</span>
+          <p class="desde">Webs desde <b>39 €</b><span>/mes</span><sup>*</sup></p>
+          <p>Una cuota al mes en lugar de pagarlo todo de golpe. Nosotros nos ocupamos de que tu web siga funcionando, al día y segura, y de los cambios que vayas necesitando.</p>
+        </div>
+        <a class="btn btn-1" href="#configurador">Calcula tu proyecto <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <p class="letra">* Precio orientativo de una web sencilla con mantenimiento. El precio final depende de lo que necesites. Las condiciones pueden variar en ofertas promocionales y en acuerdos con empresas colaboradoras. IVA no incluido.</p>
     </div>
   </section>
 
@@ -698,10 +749,10 @@ img{max-width:100%}
   </section>
 
   <!-- TERCER PRODUCTO: SINGLADURA (fotos del viaje) -->
-  <section class="proy plano" id="singladura" style="border-top:0" data-novedad="2026-11-08" data-novedad-txt="Singladura: las fotos del viaje, de todos">
+  <section class="proy plano" id="singladura" style="border-top:0" data-novedad="2026-12-06" data-novedad-txt="Singladura, en prueba: apúntate a la lista de espera">
     <div class="wrap proy-grid">
       <div class="rev">
-        <span class="etq" data-etq-auto>Producto propio · en uso</span>
+        <span class="etq">Producto propio · en prueba</span>
         <h2>Singladura</h2>
         <p class="lead">Nuestra app para juntar las fotos de un viaje. Cada uno sube las suyas desde su móvil y todos tienen el viaje entero, por día y por hora, en calidad original. Sin cuentas y cifrada: ni nosotros podemos ver las fotos. Al cerrarse el viaje, se borra todo.</p>
         <div class="pestanas" role="tablist" aria-label="Funciones de Singladura">
@@ -716,10 +767,10 @@ img{max-width:100%}
           <div><b>Original</b><span>Calidad completa</span></div>
         </div>
         <div class="ctas">
-          <a class="btn btn-1 iman" href="https://singladura.astillerosoftware.es/" target="_blank" rel="noopener">Probar Singladura <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
-          <a class="btn btn-2" href="#contacto">Quiero algo así para mi negocio</a>
+          <a class="btn btn-1 iman" href="/singladura/#apuntate">Apúntate a la lista de espera <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-2" href="/singladura/">Ver cómo funciona</a>
         </div>
-        <p style="margin-top:18px"><a href="/singladura/" style="color:var(--muted);font-size:15px">Todo sobre Singladura →</a></p>
+        <p style="margin-top:18px;color:var(--muted);font-size:15px;max-width:52ch">Está en prueba con un grupo pequeño de viajeros y vamos abriendo plazas poco a poco. Apúntate y te escribimos nosotros, en persona, con tu invitación.</p>
       </div>
       <div class="escena rev">
         <div class="telefono si" aria-hidden="true">
@@ -827,6 +878,35 @@ img{max-width:100%}
               <a class="btn btn-2" href="#contacto">Quiero una para mi taller</a>
             </div>
             <p class="trab-nota">Taller ficticio creado como referencia.</p>
+          </div>
+        </article>
+        <article class="trab inv rev" id="ref-casa-jaralta" data-novedad="2026-12-06" data-novedad-txt="Nueva demo: carta digital por QR para bares y restaurantes">
+          <a class="trab-vista taberna" href="/referencias/casa-jaralta/" aria-label="Abrir la web de demostración de Casa Jaralta">
+            <div class="navg" aria-hidden="true">
+              <div class="navg-barra"><i></i><i></i><i></i><span>casajaralta · demostración</span></div>
+              <div class="navg-cinta"></div>
+              <div class="navg-cab"><b><svg width="20" height="20" viewBox="0 0 48 48"><circle cx="24" cy="24" r="23" fill="#1E2A1F"/><path d="M24 9c5 6 8 10 8 15a8 8 0 0 1-16 0c0-5 3-9 8-15z" fill="#C89B3C"/></svg>Casa Jaralta</b><em>Reservar</em></div>
+              <div class="navg-hero">
+                <div><p>Taberna serrana · Carta por QR</p><strong>Lo de siempre, <i>bien hecho</i></strong></div>
+                <img src="/referencias/casa-jaralta/qr-carta.svg" alt="" loading="lazy">
+              </div>
+              <div class="navg-pie">
+                <figure><figcaption>Jamón de bellota<small>22,00 € · Gluten</small></figcaption></figure>
+                <figure><figcaption>Presa a la brasa<small>19,00 € · Sin alérgenos</small></figcaption></figure>
+                <figure><figcaption>Poleá<small>5,50 € · Gluten, lácteos</small></figcaption></figure>
+              </div>
+            </div>
+          </a>
+          <div class="trab-txt">
+            <span class="etq">Demostración · Hostelería</span>
+            <h3>Casa Jaralta</h3>
+            <p>Web para un bar o restaurante con carta digital por QR: alérgenos en cada plato y filtro para quien tiene alguna alergia, menú del día que cambia solo, «abierto ahora» y reserva de mesa. El dueño marca lo que se agota desde el móvil.</p>
+            <ul><li>Carta por QR en las mesas</li><li>Alérgenos y filtro</li><li>Menú del día</li><li>Reserva de mesa</li></ul>
+            <div class="ctas">
+              <a class="btn btn-1" href="/referencias/casa-jaralta/">Ver la web <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              <a class="btn btn-2" href="#contacto">Quiero una para mi bar</a>
+            </div>
+            <p class="trab-nota">Taberna ficticia creada como referencia.</p>
           </div>
         </article>
       </div>
@@ -955,7 +1035,7 @@ img{max-width:100%}
         <div class="via">
           <div class="linea"><span class="mono">Correo</span><b id="correo">hola@astillerosoftware.es</b><button class="copiar" data-copiar="correo">Copiar</button></div>
           <div class="linea"><span class="mono">WhatsApp</span><b><a href="https://wa.me/34722572351?text=Hola%2C%20vengo%20de%20la%20web%20de%20Astillero%20Software%20y%20quer%C3%ADa%20consultaros%20una%20cosa." target="_blank" rel="noopener" style="color:inherit">+34 722 57 23 51</a></b></div>
-          <div class="linea"><span class="mono">Dónde</span><b>Andalucía · en remoto con toda España</b></div>
+          <div class="linea"><span class="mono">Dónde</span><b>Desde la Sierra de Huelva · para toda España</b></div>
         </div>
       </div>
       <form class="f rev" id="formulario" novalidate>
@@ -981,7 +1061,7 @@ img{max-width:100%}
   <div class="wrap">
     <p class="gigante" aria-hidden="true">Astillero</p>
     <div class="pie-grid">
-      <span>© <span id="anio">2026</span> Astillero Software</span>
+      <span>© <span id="anio">2026</span> Astillero Software · Sierra de Huelva</span>
       <nav aria-label="Pie">
         <a href="#servicios">Servicios</a>
         <a href="/cuaderna/">Cuaderna</a>

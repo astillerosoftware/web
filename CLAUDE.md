@@ -23,7 +23,9 @@ paginas.css                estilos comunes de las páginas interiores
 comun.css + js/comun.js    comunes a portada y páginas de apps: botón flotante de WhatsApp y decoración de Navidad
 cuaderna/ cucharon/ singladura/   página propia de cada app (enlazan a la app en su subdominio *.astillerosoftware.es)
 cuaderna/cuaderna.mp4 + video-portada.jpg   vídeo de 1 minuto (copia del de cuaderna.astillerosoftware.es/bienvenida/; si cambia allí, copiarlo aquí)
-referencias/<demo>/        webs de demostración (carnes-valdehierro, policlinica-vereda, talleres-biela), cada una con su demo.js
+referencias/<demo>/        webs de demostración (carnes-valdehierro, policlinica-vereda, talleres-biela, casa-jaralta), cada una con su demo.js
+referencias/casa-jaralta/qr-carta.svg   QR real que abre la carta de la demo (generado con ReportLab; comprobado con OpenCV)
+singladura/espera.js       lista de espera de Singladura: envía por el canal del formulario de contacto (llega a hola@)
 referencias/demo-astillero.js     común a las demos: botón fijo para volver a Astillero y cierre al final
 privacidad.html aviso-legal.html cookies.html   textos legales
 fuentes/                   tipografías propias (woff) y fuentes.css
@@ -55,6 +57,11 @@ sitemap.xml robots.txt og.png favicon.svg favicon-firma.png CNAME _redirects
 - **Navidad**: `js/comun.js` pone la clase `.navidad` del 1 de diciembre al 6 de enero (se quita sola): guirnalda dorada bajo la cabecera,
   estrella en el logotipo, destellos dorados en la primera pantalla y felicitación en el pie. Para verla fuera de fechas: `?navidad`.
   Respeta «reducir movimiento». Página nueva de app = enlazar `/comun.css` y `/js/comun.js` y poner el botón `.wa`.
+- **Precio orientativo**: «Webs desde 39 €/mes» tras los servicios de la portada, con letra pequeña (orientativo, IVA no incluido,
+  puede variar en ofertas promocionales y acuerdos con empresas colaboradoras). No nombrar colaboradores en la web.
+- **Singladura** está en prueba con invitación: en la web no se ofrece «Probar», sino «Apúntate a la lista de espera» (`/singladura/#apuntate`).
+  La lista de espera propia de Singladura rechaza peticiones de otros orígenes a propósito, por eso el apunte llega por correo.
+- **Dónde**: «Desde la Sierra de Huelva · para toda España» (contacto, pie y datos para Google).
 - **Fuentes**: se sirven desde `/fuentes` (`fuentes/fuentes.css`), sin Google Fonts. No añadir fuentes externas.
 - **Imagen de Astillero Software** en todo: rojo lacre, tinta azul marino, cuadrícula de plano. Firmar siempre como Astillero Software, nunca con nombres personales.
 - Nada de datos personales de usuarios: las apps no ven la información de nadie, y la web tampoco debe recogerla salvo en el formulario.

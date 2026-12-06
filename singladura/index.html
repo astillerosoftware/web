@@ -65,6 +65,28 @@
 .si-t i.v{background:#2F7D6D}.si-t i.n{background:#C4862F}.si-t i.m{background:#4A5FA8}
 .p-nav{border-top:1px solid #D5DEE6;background:#fff;color:#5A6B7D;font-weight:600}
 .p-nav span.on{color:#A8322D}
+.espera-grid{display:grid;gap:clamp(28px,5vw,60px);align-items:start}
+@media (min-width:900px){.espera-grid{grid-template-columns:minmax(0,1fr) minmax(0,460px)}}
+.compromiso{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:14px}
+.compromiso li{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;color:var(--muted)}
+.compromiso li b{color:var(--fg);display:block}
+.compromiso svg{width:22px;height:22px;color:var(--accent);margin-top:2px}
+.f-espera{display:grid;gap:14px;padding:clamp(22px,3vw,32px);border:1px solid var(--line-strong);border-radius:var(--r);background:var(--surface);box-shadow:var(--shadow)}
+.f-espera h3{font-size:clamp(24px,3vw,30px)}
+.f-espera label{display:grid;gap:6px;font-size:14px;font-weight:600}
+.f-espera label small{font-weight:400;color:var(--muted)}
+.f-espera input[type=email],.f-espera input[type=text]{font:inherit;font-size:16px;padding:13px 14px;border-radius:10px;border:1px solid var(--line-strong);background:var(--bg);color:var(--fg)}
+.f-espera input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.f-espera .acepto{display:grid;grid-template-columns:20px 1fr;gap:10px;font-weight:400;font-size:13px;color:var(--muted);line-height:1.5}
+.f-espera .acepto input{width:18px;height:18px;margin-top:2px;accent-color:var(--accent)}
+.f-espera .acepto a{color:inherit}
+.f-espera .btn{justify-content:center;border:0;cursor:pointer}
+.f-espera .btn[disabled]{opacity:.6;cursor:wait}
+.f-espera .resp{font-size:14px;border-radius:10px;padding:12px 14px}
+.f-espera .resp.ok{background:color-mix(in srgb,#23845A 14%,transparent);color:var(--fg)}
+.f-espera .resp.mal{background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--fg)}
+.f-espera .nota{font-size:13px;color:var(--muted)}
+.trampa{position:absolute;left:-9999px;width:1px;height:1px}
 </style>
 <link rel="stylesheet" href="/comun.css">
 </head>
@@ -91,7 +113,7 @@
       <nav class="migas" aria-label="Ruta"><ol><li><a href="/">Inicio</a></li><li><a href="/#proyectos">Proyectos</a></li><li aria-current="page">Singladura</li></ol></nav>
       <div class="hero-grid" style="margin-top:28px">
         <div>
-          <span class="etq">App de Astillero Software · gratis</span>
+          <span class="etq">App de Astillero Software · en prueba</span>
           <h1>Singladura</h1>
           <p class="sub">Las fotos del viaje, de todos</p>
           <p class="lead">Después de un viaje, cada uno tiene sus fotos en su móvil y nadie tiene el viaje entero. Con Singladura, cada uno sube las suyas y todos las tienen juntas, por día y por hora, en calidad original. Sin cuentas y cifrada: ni nosotros podemos ver las fotos. Al cerrarse el viaje, se borra todo.</p>
@@ -101,8 +123,8 @@
             <div><b>Original</b><span>Calidad completa</span></div>
           </div>
           <div class="ctas">
-            <a class="btn btn-1" href="https://singladura.astillerosoftware.es/">Probar Singladura <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
-            <a class="btn btn-2" href="#funciones">Ver qué hace</a>
+            <a class="btn btn-1" href="#apuntate">Apúntate a la lista de espera <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn btn-2" href="https://singladura.astillerosoftware.es/historia" target="_blank" rel="noopener">Mira cómo funciona <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
           </div>
         </div>
         <div class="escena" aria-hidden="true">
@@ -120,6 +142,32 @@
           </div></div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section id="apuntate" class="alt plano">
+    <div class="wrap espera-grid">
+      <div class="cab" style="margin-bottom:0">
+        <span class="mono">En prueba · plazas limitadas</span>
+        <h2>Apúntate y viaja<br>con Singladura</h2>
+        <p class="lead">Singladura ya funciona y la está probando un grupo pequeño de viajeros. Queremos que vaya perfecta antes de abrirla a todo el mundo, así que vamos dando plazas poco a poco.</p>
+        <ul class="compromiso">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg><span><b>Te escribimos nosotros, en persona</b>Con tu invitación en cuanto haya plaza. Sin correos automáticos ni publicidad.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-4.4-9-9.2C1.7 8.4 4 5 7.4 5c2 0 3.4 1.1 4.6 2.6C13.2 6.1 14.6 5 16.6 5 20 5 22.3 8.4 21 11.8 19 16.6 12 21 12 21z"/></svg><span><b>Tu opinión cuenta de verdad</b>Leemos cada comentario y lo que nos digas se nota en las siguientes versiones.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span><b>Tus fotos, solo vuestras</b>Cifradas de extremo a extremo: ni nosotros podemos verlas.</span></li>
+        </ul>
+        <p class="nota" style="margin-top:20px;color:var(--muted);font-size:14.5px">¿Te han mandado el enlace de un viaje? Ábrelo y entra sin esperar: para unirte a un viaje no hace falta invitación.</p>
+      </div>
+      <form class="f-espera" id="fEspera" novalidate>
+        <h3>Quiero probar Singladura</h3>
+        <label>Tu correo<input type="email" id="eEmail" name="email" autocomplete="email" required placeholder="tu@correo.com"></label>
+        <label>Tu nombre <small>(opcional)</small><input type="text" id="eNombre" name="nombre" autocomplete="name" maxlength="80" placeholder="Cómo te llamas"></label>
+        <label>Tu próximo viaje <small>(opcional)</small><input type="text" id="eViaje" name="viaje" maxlength="120" placeholder="Por ejemplo: Oporto con amigos en marzo"></label>
+        <input type="text" name="web" id="eWeb" class="trampa" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="acepto"><input type="checkbox" id="eAcepto" required><span>Acepto que Astillero Software use mi correo solo para mandarme la invitación a Singladura y contarme cómo va la prueba. No se cede a nadie y lo borramos cuando acabe la prueba o si lo pides. Más en la <a href="/privacidad.html">política de privacidad</a>.</span></label>
+        <button class="btn btn-1" type="submit" id="eEnviar">Apuntarme a la lista de espera</button>
+        <div class="resp" id="eResp" role="status" hidden></div>
+      </form>
     </div>
   </section>
 
@@ -196,6 +244,7 @@
         <h2>Preguntas frecuentes</h2>
       </div>
       <div class="faq">
+        <details><summary>¿Cuándo podré usarla? <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></i></summary><p class="r">Ya funciona, en prueba con invitación. Para crear un viaje necesitas una: <a href="#apuntate">apúntate a la lista de espera</a> y te la mandamos en cuanto haya plaza. Para unirte al viaje de otra persona no hace falta: basta con el enlace que te mande.</p></details>
         <details><summary>¿Singladura es gratis? <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></i></summary><p class="r">Sí, y no necesitas crear ninguna cuenta. Basta con el enlace del viaje y un nombre.</p></details>
         <details><summary>¿Quién puede ver las fotos? <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></i></summary><p class="r">Solo quien tenga el enlace del viaje. La llave que descifra las fotos va en el propio enlace y nunca llega a nuestro servidor, así que nosotros no podemos verlas. Por eso conviene mandarlo solo al grupo.</p></details>
         <details><summary>¿Y si pierdo el enlace? <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></i></summary><p class="r">Tu móvil lo guarda en «Mis viajes». Si aun así se pierde, pídeselo a alguien del grupo: nosotros no podemos recuperarlo, porque no tenemos la llave.</p></details>
@@ -210,8 +259,8 @@
   <section class="final alt">
     <div class="wrap">
       <div class="caja">
-        <div style="display:grid;gap:10px"><h2>Pruébala en tu próximo viaje</h2><p class="lead">Crea el viaje, manda el enlace al grupo y deja que cada uno ponga sus fotos.</p></div>
-        <div class="ctas"><a class="btn btn-1" href="https://singladura.astillerosoftware.es/">Probar Singladura <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
+        <div style="display:grid;gap:10px"><h2>Llévala en tu próximo viaje</h2><p class="lead">Apúntate a la lista de espera y te escribimos con tu invitación. Luego solo tienes que crear el viaje y mandar el enlace al grupo.</p></div>
+        <div class="ctas"><a class="btn btn-1" href="#apuntate">Apúntate a la lista de espera <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-2" href="https://singladura.astillerosoftware.es/historia" target="_blank" rel="noopener">Mira cómo funciona <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
       </div>
       <a class="otro" href="/cucharon/"><span class="mono">Otra app de Astillero</span><b>Cucharón</b><span>El recetario que convierte enlaces en fichas →</span></a>
     </div>
@@ -234,6 +283,7 @@
 </footer>
 <a class="wa" href="https://wa.me/34722572351?text=Hola%2C%20vengo%20de%20la%20web%20de%20Astillero%20Software%20y%20tengo%20una%20pregunta%20sobre%20Singladura." target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp al +34 722 57 23 51"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2A8.6 8.6 0 1 1 8 19.4z"/><path d="M9.2 8.3c.3-.4.9-.5 1.2-.1l.8 1.2c.2.3.2.7-.1 1l-.5.5c.4.9 1.2 1.8 2.3 2.4l.5-.5c.3-.3.7-.3 1-.1l1.2.8c.4.3.4.9 0 1.2l-.6.5c-.6.5-1.5.6-2.2.2a8.3 8.3 0 0 1-4.1-4.2c-.3-.7-.2-1.6.3-2.2z" fill="currentColor" stroke="none"/></svg><span>WhatsApp</span></a>
 <script src="/js/comun.js" defer></script>
+<script src="/singladura/espera.js" defer></script>
 <!-- Cloudflare Web Analytics: visitas anónimas, sin cookies --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b1773a76f675484aae87de5303c89475"}'></script>
 </body>
 </html>
