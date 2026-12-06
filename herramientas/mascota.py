@@ -1,6 +1,6 @@
 """Recorta la ilustración de la mascota de Navidad y genera la versión con guiño.
 Uso: python3 herramientas/mascota.py ORIGINAL.jpg   (desde la raíz del repositorio)
-Salida: mascota-navidad.webp y mascota-navidad-guino.webp (360 x 360, fondo transparente)."""
+Salida: mascota-navidad.webp (sin mano), mascota-navidad-guino.webp (guiño y sonrisa) y mascota-navidad-mano.webp (la mano) (360 x 360, fondo transparente)."""
 import sys, cv2, numpy as np
 img = cv2.imread(sys.argv[1]); h, w = img.shape[:2]
 hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV); sat = hsv[:, :, 1]
@@ -101,3 +101,67 @@ g = r.copy(); g[..., :3] = np.clip(out, 0, 255).astype(np.uint8)
 g[..., 3] = np.maximum(g[..., 3], (alfa[..., 0] * 255).astype(np.uint8) * (r[..., 3] > 0))
 cv2.imwrite("mascota-navidad-guino.webp", g, [cv2.IMWRITE_WEBP_QUALITY, 90])
 print("ojo cerrado en", cx, cy)
+
+# 7. La imagen normal va sin mano: la mano solo sale al guiñar y sonreír.
+#    Se quita la mano y se rehace el borde del cuerpo (círculo ajustado al contorno verde).
+hsv = cv2.cvtColor(r[..., :3], cv2.COLOR_BGR2HSV)
+verde = (hsv[..., 0] > 30) & (hsv[..., 0] < 90) & (hsv[..., 1] > 60) & (r[..., 3] > 200)
+mano = (hsv[..., 0] < 28) & (hsv[..., 1] > 40) & (hsv[..., 2] > 120) & (r[..., 3] > 100)
+mano[:int(S * .4)] = 0; mano[:, :int(S * .66)] = 0
+n, lab, st, _ = cv2.connectedComponentsWithStats(mano.astype(np.uint8))
+mano = (lab == max(range(1, n), key=lambda k: st[k, 4])).astype(np.uint8) * 255
+mano = cv2.morphologyEx(mano, cv2.MORPH_CLOSE, np.ones((9, 9)))
+mano = cv2.dilate(mano, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (17, 17))) > 0
+gorro = ((hsv[..., 1] < 35) & (hsv[..., 2] > 150)) | (((hsv[..., 0] < 10) | (hsv[..., 0] > 165)) & (hsv[..., 1] > 120))
+gorro[int(S * .47):] = 0
+mano &= ~cv2.dilate(gorro.astype(np.uint8), np.ones((3, 3))).astype(bool)
+# círculo del cuerpo: borde exterior del verde por la izquierda y por abajo-derecha
+cv2_cont, _ = cv2.findContours(verde.astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+pts = max(cv2_cont, key=cv2.contourArea)[:, 0, :].astype(np.float64)
+cx0, cy0 = pts[:, 0].mean(), pts[:, 1].mean()
+ok = (pts[:, 1] > S * .55) & (pts[:, 1] < S * .82) & (~mano[pts[:, 1].astype(int), pts[:, 0].astype(int)])
+ok &= np.hypot(pts[:, 0] - cx0, pts[:, 1] - cy0) > 60
+P = pts[ok]
+A = np.c_[2 * P[:, 0], 2 * P[:, 1], np.ones(len(P))]; bb = (P ** 2).sum(1)
+(ccx, ccy, k), *_ = np.linalg.lstsq(A, bb, rcond=None); rad = np.sqrt(k + ccx ** 2 + ccy ** 2) + 1.5
+dist = np.hypot(xx - ccx, yy - ccy)
+banda = cv2.dilate(mano.astype(np.uint8), np.ones((31, 31))) > 0
+mues = ~mano & verde & (dist < rad - 2) & (xx > ccx + 15) & (yy > S * .5) & (yy < S * .85)
+X = np.stack([np.ones(mues.sum()), xx[mues], yy[mues], dist[mues], dist[mues] ** 2], 1)
+rell = np.zeros_like(bgr)
+for c in range(3):
+    coef, *_ = np.linalg.lstsq(X, bgr[..., c][mues], rcond=None)
+    rell[..., c] = coef[0] + coef[1] * xx + coef[2] * yy + coef[3] * dist + coef[4] * dist ** 2
+rell += cv2.GaussianBlur(np.random.default_rng(7).normal(0, 6, (S, S)).astype(np.float32), (0, 0), .7)[..., None]
+suave = cv2.GaussianBlur(mano.astype(np.float32), (0, 0), 3)[..., None]
+sm = r.copy().astype(np.float32)
+sm[..., :3] = sm[..., :3] * (1 - suave) + rell * suave
+borde = np.clip(rad - dist + .5, 0, 1)  # alfa del círculo con borde suavizado
+a_nueva = sm[..., 3] * (1 - suave[..., 0]) + 255 * borde * suave[..., 0]
+sm[..., 3] = np.where(mano | (suave[..., 0] > .01), np.minimum(a_nueva, np.maximum(sm[..., 3] * (1 - suave[..., 0]), 255 * borde)), sm[..., 3])
+# en todo el lado de la mano, el borde del cuerpo es el círculo (sin restos de dedos ni escalones)
+gd = cv2.dilate(gorro.astype(np.uint8), np.ones((5, 5))).astype(bool)
+zona = (xx > ccx + 40) & (yy > S * .38) & ((yy < S * .84) | ((yy < S * .9) & (xx > S * .74))) & ~gd
+hueco = zona & (dist < rad) & (r[..., 3] < 200)
+sm[..., :3][hueco] = rell[hueco]
+sm[..., 3] = np.where(zona, np.where(dist < rad - 1, np.maximum(sm[..., 3], 255 * hueco), 255 * borde * (sm[..., 3] > 0) + 255 * borde * hueco), sm[..., 3])
+sm[..., 3] = np.where(zona, np.minimum(sm[..., 3], 255 * borde), sm[..., 3])
+cv2.imwrite("mascota-navidad.webp", np.clip(sm, 0, 255).astype(np.uint8), [cv2.IMWRITE_WEBP_QUALITY, 90])
+print("cuerpo", round(ccx), round(ccy), round(rad))
+
+# 8. La cara del guiño, también sin mano; y la mano, en su propia capa para que salude
+quitar = mano | (zona & (dist > rad - 8)) | hueco
+g2 = np.where(quitar[..., None], np.clip(sm, 0, 255).astype(np.uint8), g)
+cv2.imwrite("mascota-navidad-guino.webp", g2, [cv2.IMWRITE_WEBP_QUALITY, 90])
+x0, y0, w0, h0 = cv2.boundingRect(mano.astype(np.uint8))
+pm = (hsv[..., 0] < 30) & (hsv[..., 1] > 45) & (hsv[..., 2] > 70) & ~gd
+caja = np.zeros_like(pm); caja[y0:y0 + h0, x0:x0 + w0] = 1; pm &= caja.astype(bool)
+pm = cv2.morphologyEx(pm.astype(np.uint8), cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9)))  # fuera hebras del gorro
+n, lab, st, _ = cv2.connectedComponentsWithStats(pm.astype(np.uint8))
+pm = (lab == max(range(1, n), key=lambda k: st[k, 4])).astype(np.uint8) * 255
+ff = 255 - pm; msk = np.zeros((S + 2, S + 2), np.uint8); cv2.floodFill(ff, msk, (0, 0), 0); pm[ff > 0] = 255
+am = cv2.GaussianBlur(pm.astype(np.float32), (0, 0), .8) / 255
+capa_mano = r.copy(); capa_mano[..., 3] = (r[..., 3] * am).astype(np.uint8)
+cv2.imwrite("mascota-navidad-mano.webp", capa_mano, [cv2.IMWRITE_WEBP_QUALITY, 90])
+ys, xs = np.where(pm > 0); mu = xs[ys > ys.max() - 6].mean()
+print("muñeca (transform-origin): %.0f%% %.0f%%" % (100 * mu / S, 100 * ys.max() / S))
