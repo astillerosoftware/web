@@ -28,9 +28,9 @@ footer{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 @media (max-width:760px){.navidad header.top{--gw:360px;--gh:72px}}
 .navidad header.top::before,.navidad header.top::after,.navidad .luces-b{content:"";position:absolute;left:0;right:0;top:calc(100% - 14px);height:var(--gh);pointer-events:none;
   background-repeat:repeat-x;background-size:var(--gw) var(--gh);background-position:center top}
-.navidad header.top::before{background-image:url("/navidad/guirnalda.svg");filter:drop-shadow(0 6px 8px rgba(0,0,0,.18))}
-.navidad header.top::after{background-image:url("/navidad/luces-a.svg");animation:luzA 2.8s ease-in-out infinite}
-.navidad .luces-b{background-image:url("/navidad/luces-b.svg");animation:luzB 2.8s ease-in-out infinite}
+.navidad header.top::before{background-image:url("/navidad/guirnalda.svg?v=20261206c");filter:drop-shadow(0 6px 8px rgba(0,0,0,.18))}
+.navidad header.top::after{background-image:url("/navidad/luces-a.svg?v=20261206c");animation:luzA 2.8s ease-in-out infinite}
+.navidad .luces-b{background-image:url("/navidad/luces-b.svg?v=20261206c");animation:luzB 2.8s ease-in-out infinite}
 @keyframes luzA{0%,100%{opacity:1}50%{opacity:.35}}
 @keyframes luzB{0%,100%{opacity:.35}50%{opacity:1}}
 /* al bajar por la página, la guirnalda se recoge un poco para no tapar el contenido */
@@ -41,8 +41,8 @@ footer{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 @media (max-width:760px){.navidad main{padding-top:20px}}
 /* la misma guirnalda encima del pie */
 .navidad footer{position:relative;overflow:visible}
-.navidad footer::before{content:"";position:absolute;left:0;right:0;top:-16px;height:96px;pointer-events:none;background:url("/navidad/guirnalda.svg") repeat-x center top/480px 96px}
-.navidad footer::after{content:"";position:absolute;left:0;right:0;top:-16px;height:96px;pointer-events:none;background:url("/navidad/luces-a.svg") repeat-x center top/480px 96px;animation:luzA 2.8s ease-in-out infinite}
+.navidad footer::before{content:"";position:absolute;left:0;right:0;top:-16px;height:96px;pointer-events:none;background:url("/navidad/guirnalda.svg?v=20261206c") repeat-x center top/480px 96px}
+.navidad footer::after{content:"";position:absolute;left:0;right:0;top:-16px;height:96px;pointer-events:none;background:url("/navidad/luces-a.svg?v=20261206c") repeat-x center top/480px 96px;animation:luzA 2.8s ease-in-out infinite}
 @media (max-width:760px){.navidad footer::before,.navidad footer::after{height:72px;background-size:360px 72px}}
 .navidad footer .felicitacion{margin-top:58px}
 

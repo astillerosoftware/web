@@ -59,6 +59,8 @@ sitemap.xml robots.txt og.png favicon.svg favicon-firma.png CNAME _redirects
   primera pantalla y felicitación en el pie. La guirnalda está en `navidad/` y se genera con `python3 herramientas/guirnalda.py`
   (carpeta que no se publica). Para verla fuera de fechas: `?navidad`.
   Respeta «reducir movimiento». Página nueva de app = enlazar `/comun.css` y `/js/comun.js` y poner el botón `.wa`.
+- **Caché**: `comun.css`, `js/comun.js` y las imágenes de `navidad/` llevan `?v=AAAAMMDDx`. Al cambiarlos, subir ese número en todas
+  las páginas y en `comun.css`; si no, los navegadores pueden seguir enseñando la versión anterior.
 - **Precio orientativo**: «Webs desde 39 €/mes» tras los servicios de la portada, con letra pequeña (orientativo, IVA no incluido,
   puede variar en ofertas promocionales y acuerdos con empresas colaboradoras). No nombrar colaboradores en la web.
 - **Singladura** está en prueba con invitación: en la web no se ofrece «Probar», sino «Apúntate a la lista de espera» (`/singladura/#apuntate`).
