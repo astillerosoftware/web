@@ -5,7 +5,7 @@
 /* ---------- WhatsApp: mascota propia de Astillero (bocadillo verde que guiña y saluda) ---------- */
 .boton-wa{position:fixed;right:max(12px,calc(env(safe-area-inset-right,0px) + 8px));bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:45;
   display:flex;align-items:center;gap:6px;text-decoration:none;-webkit-tap-highlight-color:transparent}
-.wa-mascota{width:86px;height:86px;flex:none;filter:drop-shadow(0 10px 14px rgba(10,21,34,.32));transition:transform .3s cubic-bezier(.2,.8,.3,1.4);transform-origin:40% 80%}
+.wa-mascota{width:104px;height:104px;flex:none;filter:drop-shadow(0 10px 14px rgba(10,21,34,.32));transition:transform .3s cubic-bezier(.2,.8,.3,1.4);transform-origin:40% 80%}
 .boton-wa:hover .wa-mascota,.boton-wa:focus-visible .wa-mascota{transform:scale(1.08) rotate(-4deg)}
 .boton-wa:focus-visible{outline:none}
 .boton-wa:focus-visible .wa-mascota{filter:drop-shadow(0 0 0 #fff) drop-shadow(0 0 6px var(--accent))}
@@ -14,6 +14,10 @@
   box-shadow:0 12px 26px -14px rgba(10,21,34,.45);opacity:0;transform:translateX(8px) scale(.96);transform-origin:right center;transition:opacity .35s,transform .35s;pointer-events:none}
 .boton-wa:hover .wa-globo,.boton-wa:focus-visible .wa-globo,.boton-wa.wa-hola .wa-globo{opacity:1;transform:none}
 /* la mano saluda y el ojo derecho guiña, cada pocos segundos */
+.wa-cuerpo{transform-box:fill-box;transform-origin:50% 100%;animation:waRespira 3.6s ease-in-out infinite}
+@keyframes waRespira{0%,100%{transform:scale(1,1)}50%{transform:scale(1.02,.975)}}
+.wa-pompon{transform-box:fill-box;transform-origin:20% 0;animation:waPompon 3.6s ease-in-out infinite}
+@keyframes waPompon{0%,100%{transform:rotate(0)}50%{transform:rotate(8deg)}}
 .wa-mano{transform-box:fill-box;transform-origin:30% 95%;animation:waSaludo 6s ease-in-out infinite}
 @keyframes waSaludo{0%,62%,100%{transform:rotate(0)}66%{transform:rotate(-16deg)}70%{transform:rotate(10deg)}74%{transform:rotate(-14deg)}78%{transform:rotate(6deg)}82%{transform:rotate(0)}}
 .wa-guino{opacity:0;animation:waGuino 6s infinite}
@@ -24,15 +28,15 @@
 /* el gorrito solo en Navidad */
 .wa-gorro{display:none}
 .navidad .wa-gorro{display:inline}
-@media (max-width:760px){.wa-mascota{width:72px;height:72px}.wa-globo{font-size:13px;padding:8px 11px}}
-@media (prefers-reduced-motion: reduce){.wa-mano,.wa-guino,.wa-ojo-d{animation:none}.wa-mascota{transition:none}}
+@media (max-width:760px){.wa-mascota{width:84px;height:84px}.wa-globo{font-size:13px;padding:8px 11px}}
+@media (prefers-reduced-motion: reduce){.wa-mano,.wa-guino,.wa-ojo-d,.wa-cuerpo,.wa-pompon{animation:none}.wa-mascota{transition:none}}
 /* textos de botón según el ancho */
 .t-corto{display:none}
 @media (max-width:520px){.t-largo{display:none}.t-corto{display:inline}}
 /* en la portada, el botón de volver arriba se apila encima */
-.arriba{bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+.arriba{bottom:calc(122px + env(safe-area-inset-bottom,0px))}
 /* que el botón no tape los últimos enlaces del pie */
-footer{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
+footer{padding-bottom:calc(126px + env(safe-area-inset-bottom,0px))}
 @media print{.boton-wa{display:none}}
 
 /* ---------- Navidad ---------- */
@@ -46,9 +50,9 @@ footer{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
 @media (max-width:760px){.navidad header.top{--gw:360px;--gh:72px}}
 .navidad header.top::before,.navidad header.top::after,.navidad .luces-b{content:"";position:absolute;left:0;right:0;top:calc(100% - 14px);height:var(--gh);pointer-events:none;
   background-repeat:repeat-x;background-size:var(--gw) var(--gh);background-position:center top}
-.navidad header.top::before{background-image:url("/navidad/guirnalda.svg?v=20261206d");filter:drop-shadow(0 6px 8px rgba(0,0,0,.18))}
-.navidad header.top::after{background-image:url("/navidad/luces-a.svg?v=20261206d");animation:luzA 2.8s ease-in-out infinite}
-.navidad .luces-b{background-image:url("/navidad/luces-b.svg?v=20261206d");animation:luzB 2.8s ease-in-out infinite}
+.navidad header.top::before{background-image:url("/navidad/guirnalda.svg?v=20261206e");filter:drop-shadow(0 6px 8px rgba(0,0,0,.18))}
+.navidad header.top::after{background-image:url("/navidad/luces-a.svg?v=20261206e");animation:luzA 2.8s ease-in-out infinite}
+.navidad .luces-b{background-image:url("/navidad/luces-b.svg?v=20261206e");animation:luzB 2.8s ease-in-out infinite}
 @keyframes luzA{0%,100%{opacity:1}50%{opacity:.35}}
 @keyframes luzB{0%,100%{opacity:.35}50%{opacity:1}}
 /* al bajar por la página, la guirnalda se recoge un poco para no tapar el contenido */
@@ -59,8 +63,8 @@ footer{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
 @media (max-width:760px){.navidad main{padding-top:20px}}
 /* la misma guirnalda encima del pie */
 .navidad footer{position:relative;overflow:visible}
-.navidad footer::before{content:"";position:absolute;left:0;right:0;top:-16px;height:96px;pointer-events:none;background:url("/navidad/guirnalda.svg?v=20261206d") repeat-x center top/480px 96px}
-.navidad footer::after{content:"";position:absolute;left:0;right:0;top:-16px;height:96px;pointer-events:none;background:url("/navidad/luces-a.svg?v=20261206d") repeat-x center top/480px 96px;animation:luzA 2.8s ease-in-out infinite}
+.navidad footer::before{content:"";position:absolute;left:0;right:0;top:-16px;height:96px;pointer-events:none;background:url("/navidad/guirnalda.svg?v=20261206e") repeat-x center top/480px 96px}
+.navidad footer::after{content:"";position:absolute;left:0;right:0;top:-16px;height:96px;pointer-events:none;background:url("/navidad/luces-a.svg?v=20261206e") repeat-x center top/480px 96px;animation:luzA 2.8s ease-in-out infinite}
 @media (max-width:760px){.navidad footer::before,.navidad footer::after{height:72px;background-size:360px 72px}}
 .navidad footer .felicitacion{margin-top:58px}
 
