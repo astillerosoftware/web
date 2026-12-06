@@ -21,6 +21,7 @@ js/portada.js              toda la lógica de la portada (menú, tema, aviso de 
 js/tema.js                 aplica el tema claro/oscuro guardado antes de pintar (se carga en <head>)
 paginas.css                estilos comunes de las páginas interiores
 cuaderna/ cucharon/ singladura/   página propia de cada app (enlazan a la app en su subdominio *.astillerosoftware.es)
+cuaderna/cuaderna.mp4 + video-portada.jpg   vídeo de 1 minuto (copia del de cuaderna.astillerosoftware.es/bienvenida/; si cambia allí, copiarlo aquí)
 referencias/<demo>/        webs de demostración (carnes-valdehierro, policlinica-vereda, talleres-biela), cada una con su demo.js
 referencias/demo-astillero.js     común a las demos: botón fijo para volver a Astillero y cierre al final
 privacidad.html aviso-legal.html cookies.html   textos legales
@@ -46,6 +47,8 @@ sitemap.xml robots.txt og.png favicon.svg favicon-firma.png CNAME _redirects
   y luego «en uso» (en el HTML se escribe «en uso»). Producto nuevo = ponerle `data-etq-auto` y fecha a la sección.
 - **Formulario de contacto**: envía por `fetch` a `https://cuaderna-jam-gwhugrdqcub6e9ba.swedencentral-01.azurewebsites.net/api/contacto`
   (servidor de Cuaderna, que reenvía el correo). Ese dominio está en `connect-src`. En pruebas, interceptar la petición para no mandar mensajes reales.
+- **Enlace a Google Play de Cuaderna**: `https://play.google.com/store/apps/details?id=es.astillerosoftware.cuaderna`. Es el botón principal
+  en la portada y en `/cuaderna/` (clase `btn-play`, icono de triángulo propio, no el logotipo de Google). El navegador queda como segunda opción.
 - **Fuentes**: se sirven desde `/fuentes` (`fuentes/fuentes.css`), sin Google Fonts. No añadir fuentes externas.
 - **Imagen de Astillero Software** en todo: rojo lacre, tinta azul marino, cuadrícula de plano. Firmar siempre como Astillero Software, nunca con nombres personales.
 - Nada de datos personales de usuarios: las apps no ven la información de nadie, y la web tampoco debe recogerla salvo en el formulario.

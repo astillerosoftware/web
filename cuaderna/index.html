@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://images.unsplash.com; connect-src 'self' https://cuaderna-jam-gwhugrdqcub6e9ba.swedencentral-01.azurewebsites.net https://cloudflareinsights.com; base-uri 'self'; form-action 'self'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cuaderna · App de notas por voz con IA | Astillero Software</title>
-<meta name="description" content="Cuaderna es una app gratuita de notas por voz: dictas una idea en segundos, la inteligencia artificial la ordena y te avisa a tiempo. Android y navegador, prueba sin cuenta.">
+<meta name="description" content="Cuaderna es una app gratuita de notas por voz: dictas una idea en segundos, la inteligencia artificial la ordena y te avisa a tiempo. Gratis en Google Play para Android y en el navegador, prueba sin cuenta.">
 <link rel="canonical" href="https://astillerosoftware.es/cuaderna/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#0A1522">
@@ -28,7 +28,8 @@
       "applicationCategory": "ProductivityApplication",
       "operatingSystem": "Android, iOS, Web",
       "url": "https://astillerosoftware.es/cuaderna/",
-      "installUrl": "https://cuaderna.astillerosoftware.es/bienvenida/",
+      "installUrl": "https://play.google.com/store/apps/details?id=es.astillerosoftware.cuaderna",
+      "downloadUrl": "https://play.google.com/store/apps/details?id=es.astillerosoftware.cuaderna",
       "inLanguage": "es",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
       "publisher": { "@id": "https://astillerosoftware.es/#organization" }
@@ -57,6 +58,20 @@
 .micro svg{width:28px;height:28px}
 .p-nav{border-top:1px solid #E3D6BE;color:#7A6652}
 .p-nav span.on{color:#A8322D;font-weight:700}
+.btn-play svg{width:17px;height:17px}
+.btn-play:hover svg{transform:none}
+.privado{display:flex;gap:10px;align-items:flex-start;margin-top:18px;color:var(--muted);font-size:14.5px;max-width:52ch}
+.privado svg{flex:none;width:18px;height:18px;margin-top:2px;color:var(--accent)}
+.hero .ctas{margin-top:4px}
+.video-grid{display:grid;gap:clamp(28px,5vw,64px);align-items:center}
+@media (min-width:860px){.video-grid{grid-template-columns:minmax(0,1fr) minmax(0,360px)}}
+.video{justify-self:center;width:min(100%,340px);border:1px solid var(--line-strong);border-radius:26px;overflow:hidden;box-shadow:var(--shadow);background:#0A1522}
+.video video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:#0A1522}
+.franja{display:grid;gap:1px;background:var(--line-strong);border:1px solid var(--line-strong);border-radius:var(--r);overflow:hidden}
+@media (min-width:760px){.franja{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.franja div{background:var(--bg);padding:22px 22px 24px;display:grid;gap:6px;align-content:start}
+.franja b{font:700 clamp(18px,2vw,21px)/1.15 var(--f-display);text-transform:uppercase}
+.franja p{color:var(--muted);font-size:15.5px}
 </style>
 </head>
 <body>
@@ -87,14 +102,15 @@
           <p class="sub">La app de notas por voz que se ordena sola</p>
           <p class="lead">Dictas una idea en segundos, desde el coche o al salir de una visita. Cuaderna la pasa a texto, la ordena con inteligencia artificial y te avisa cuando toca. Para quitarte cosas de la cabeza sin perder ninguna.</p>
           <div class="datos">
-            <div><b>Android</b><span>App instalable</span></div>
+            <div><b>Android</b><span>En Google Play</span></div>
             <div><b>iPhone</b><span>Desde el navegador</span></div>
-            <div><b>Gratis</b><span>Prueba sin cuenta</span></div>
+            <div><b>Gratis</b><span>España y Latinoamérica</span></div>
           </div>
           <div class="ctas">
-            <a class="btn btn-1" href="https://cuaderna.astillerosoftware.es/bienvenida/">Probar Cuaderna <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
-            <a class="btn btn-2" href="#funciones">Ver qué hace</a>
+            <a class="btn btn-1 btn-play" href="https://play.google.com/store/apps/details?id=es.astillerosoftware.cuaderna" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.8v16.4a1 1 0 0 0 1.5.86l13.6-8.2a1 1 0 0 0 0-1.72L7.5 2.94A1 1 0 0 0 6 3.8z"/></svg>Descárgala gratis en Google Play</a>
+            <a class="btn btn-2" href="https://cuaderna.astillerosoftware.es/bienvenida/">Úsala en el navegador <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
           </div>
+          <p class="privado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Tus notas se guardan en tu móvil o en tu propio OneDrive o Google Drive, nunca en servidores de Astillero.</span></p>
         </div>
         <div class="escena" aria-hidden="true">
           <div class="telefono"><div class="pantalla">
@@ -108,6 +124,68 @@
             <div class="p-nav"><span class="on">Hoy</span><span>Notas</span><span>Personas</span><span>Más</span></div>
           </div></div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="video" class="alt plano">
+    <div class="wrap video-grid">
+      <div class="cab" style="margin-bottom:0">
+        <span class="mono">En un minuto</span>
+        <h2>Mira cómo<br>funciona</h2>
+        <p class="lead">Pantallas reales de la app: dictas una nota, Cuaderna la ordena y te avisa cuando toca. Sin trucos ni montajes.</p>
+        <div class="ctas" style="margin-top:8px">
+          <a class="btn btn-1 btn-play" href="https://play.google.com/store/apps/details?id=es.astillerosoftware.cuaderna" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.8v16.4a1 1 0 0 0 1.5.86l13.6-8.2a1 1 0 0 0 0-1.72L7.5 2.94A1 1 0 0 0 6 3.8z"/></svg>Descárgala gratis en Google Play</a>
+        </div>
+      </div>
+      <div class="video">
+        <video src="/cuaderna/cuaderna.mp4" poster="/cuaderna/video-portada.jpg" controls playsinline preload="none" aria-label="Vídeo de un minuto con pantallas reales de Cuaderna"></video>
+      </div>
+    </div>
+  </section>
+
+  <section id="para-quien">
+    <div class="wrap">
+      <div class="cab">
+        <span class="mono">Para quién es</span>
+        <h2>Si te reconoces,<br>es para ti</h2>
+      </div>
+      <div class="franja">
+        <div><b>Vas con mil cosas a la vez</b><p>Lo que se te ocurre lo sueltas en la app y te olvidas. Ya te avisará cuando toque.</p></div>
+        <div><b>Pasas horas en el coche</b><p>Un toque y hablas, sin escribir. Lo que se te pasa por la cabeza en carretera ya no se pierde.</p></div>
+        <div><b>Te organizas con GTD</b><p>Apuntar todo, decidir el siguiente paso y repasar la semana. Cuaderna lo pone fácil, sin complicarte.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="valoran" class="alt">
+    <div class="wrap">
+      <div class="cab">
+        <span class="mono">Lo que más valoran</span>
+        <h2>Lo que destacan<br>quienes ya la usan</h2>
+        <p class="lead">Lo que más se repite en las opiniones de Google Play.</p>
+      </div>
+      <div class="funciones">
+        <article class="fn">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
+          <h3>Dictar al vuelo</h3>
+          <p>Apuntar una idea hablando, en segundos, sin parar lo que estás haciendo.</p>
+        </article>
+        <article class="fn">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></div>
+          <h3>Te avisa de lo que toca</h3>
+          <p>Si dices una fecha, Cuaderna se acuerda por ti y te lo recuerda a tiempo.</p>
+        </article>
+        <article class="fn">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></div>
+          <h3>Sencilla de usar</h3>
+          <p>Un diseño claro, sin menús enrevesados. Se entiende a la primera.</p>
+        </article>
+        <article class="fn">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
+          <h3>Todo en una sola app</h3>
+          <p>Notas, tareas, recordatorios y listas juntos, sin saltar de una aplicación a otra.</p>
+        </article>
       </div>
     </div>
   </section>
@@ -161,7 +239,7 @@
         <h2>Tres pasos</h2>
       </div>
       <ol class="pasos">
-        <li><h3>Ábrela</h3><p>Instálala en Android o úsala desde el navegador del iPhone o del ordenador. No hace falta registrarse para probarla.</p></li>
+        <li><h3>Ábrela</h3><p>Instálala gratis desde Google Play en Android o úsala desde el navegador del iPhone o del ordenador. No hace falta registrarse para probarla.</p></li>
         <li><h3>Dicta</h3><p>Un toque y hablas. Desde el coche, después de una llamada o en cuanto se te ocurre algo.</p></li>
         <li><h3>Repasa</h3><p>Más tarde, en el móvil o en el ordenador, tienes todo ordenado: tareas, fechas, personas y recordatorios.</p></li>
       </ol>
@@ -213,7 +291,7 @@
   <section class="alt">
     <div class="wrap">
       <div class="cab">
-        <span class="mono">Para quién</span>
+        <span class="mono">En el día a día</span>
         <h2>Para cualquiera con<br>muchas cosas en la cabeza</h2>
       </div>
       <div class="quien">
@@ -232,10 +310,10 @@
         <h2>Preguntas frecuentes</h2>
       </div>
       <div class="faq">
-        <details><summary>¿Cuaderna es gratis? <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></i></summary><p class="r">Sí. Puedes probarla gratis y sin crear ninguna cuenta.</p></details>
-        <details><summary>¿Funciona en iPhone? <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></i></summary><p class="r">Sí, desde el navegador. En Android, además, se instala como app y tiene funciones propias del teléfono, como el aviso al terminar una llamada.</p></details>
+        <details><summary>¿Cuaderna es gratis? <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></i></summary><p class="r">Sí. Es gratis en <a href="https://play.google.com/store/apps/details?id=es.astillerosoftware.cuaderna" target="_blank" rel="noopener">Google Play</a> y en el navegador, y puedes probarla sin crear ninguna cuenta.</p></details>
+        <details><summary>¿Funciona en iPhone? <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></i></summary><p class="r">Sí, desde el navegador. En Android, además, se instala desde Google Play y tiene funciones propias del teléfono, como el aviso al terminar una llamada.</p></details>
         <details><summary>¿Se puede usar en el ordenador? <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></i></summary><p class="r">Sí, desde el navegador, con tu misma cuenta y las mismas notas que en el móvil. En el ordenador tienes además la vista de la semana, el tablero de tareas, arrastrar y soltar y atajos de teclado.</p></details>
-        <details><summary>¿Quién puede ver mis notas? <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></i></summary><p class="r">Solo tú y las personas a las que decidas pasarle una nota. Cuaderna está diseñada para que en Astillero no tengamos acceso a lo que apuntas.</p></details>
+        <details><summary>¿Quién puede ver mis notas? <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></i></summary><p class="r">Solo tú y las personas a las que decidas pasarle una nota. Tus notas se guardan en tu móvil o en tu propio OneDrive o Google Drive, nunca en servidores de Astillero: no tenemos acceso a lo que apuntas.</p></details>
         <details><summary>¿Puedo pasar una nota a alguien que no tiene la app? <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></i></summary><p class="r">Sí. Le llega por WhatsApp con un enlace; la abre, la marca como hecha y tú recibes el aviso.</p></details>
         <details><summary>¿Hacéis apps así para empresas? <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></i></summary><p class="r">Sí. Cuaderna es un producto propio de Astillero Software, y hacemos aplicaciones a medida con la misma forma de trabajar. <a href="/#contacto">Cuéntanos tu proyecto</a>.</p></details>
       </div>
@@ -245,8 +323,8 @@
   <section class="final">
     <div class="wrap">
       <div class="caja">
-        <div style="display:grid;gap:10px"><h2>Pruébala hoy</h2><p class="lead">Ábrela, dicta tu primera nota y comprueba lo que se ordena sola.</p></div>
-        <div class="ctas"><a class="btn btn-1" href="https://cuaderna.astillerosoftware.es/bienvenida/">Probar Cuaderna <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
+        <div style="display:grid;gap:10px"><h2>Pruébala hoy</h2><p class="lead">Instálala gratis desde Google Play, dicta tu primera nota y comprueba lo que se ordena sola.</p></div>
+        <div class="ctas"><a class="btn btn-1 btn-play" href="https://play.google.com/store/apps/details?id=es.astillerosoftware.cuaderna" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.8v16.4a1 1 0 0 0 1.5.86l13.6-8.2a1 1 0 0 0 0-1.72L7.5 2.94A1 1 0 0 0 6 3.8z"/></svg>Descárgala gratis en Google Play</a><a class="btn btn-2" href="https://cuaderna.astillerosoftware.es/bienvenida/">Úsala en el navegador <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
       </div>
       <a class="otro" href="/cucharon/"><span class="mono">Otra app de Astillero</span><b>Cucharón</b><span>El recetario que convierte enlaces en fichas →</span></a>
     </div>
