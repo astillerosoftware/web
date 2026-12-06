@@ -4,6 +4,14 @@
    Para verla fuera de fechas: añadir ?navidad a la dirección. */
 (() => {
   "use strict";
+  /* la mascota de WhatsApp saluda con su globo un momento al llegar (una vez por visita) */
+  const wa = document.querySelector(".boton-wa");
+  if (wa) {
+    let visto = false;
+    try { visto = sessionStorage.getItem("astillero.wa") === "1"; sessionStorage.setItem("astillero.wa", "1"); } catch (e) {}
+    if (!visto) { setTimeout(() => wa.classList.add("wa-hola"), 2500); setTimeout(() => wa.classList.remove("wa-hola"), 8500); }
+  }
+
   const hoy = new Date(), mes = hoy.getMonth(), dia = hoy.getDate();
   const forzada = /[?&]navidad\b/.test(location.search);
   const enFechas = mes === 11 || (mes === 0 && dia <= 6);

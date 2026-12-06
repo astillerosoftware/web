@@ -52,13 +52,15 @@ sitemap.xml robots.txt og.png favicon.svg favicon-firma.png CNAME _redirects
   (servidor de Cuaderna, que reenvía el correo). Ese dominio está en `connect-src`. En pruebas, interceptar la petición para no mandar mensajes reales.
 - **Enlace a Google Play de Cuaderna**: `https://play.google.com/store/apps/details?id=es.astillerosoftware.cuaderna`. Es el botón principal
   en la portada y en `/cuaderna/` (clase `btn-play`, icono de triángulo propio, no el logotipo de Google). El navegador queda como segunda opción.
-- **WhatsApp**: botón flotante `.wa` (enlace `wa.me/34722572351` con un mensaje inicial distinto por página) en la portada y en las
+- **WhatsApp**: botón flotante `.boton-wa` con la mascota propia de Astillero (bocadillo verde que guiña y saluda; gorrito solo en Navidad;
+  `.wa` ya lo usa la portada para otra cosa). Enlace `wa.me/34722572351` con un mensaje inicial distinto por página, en la portada y en las
   páginas de las apps, y el número en la sección de contacto y en el menú móvil de la portada. No va en las demos ni en los textos legales.
 - **Navidad**: `js/comun.js` pone la clase `.navidad` del 1 de diciembre al 6 de enero (se quita sola): guirnalda de pino con lazos, piñas,
   bolas y luces que parpadean colgando de la cabecera (más fina al bajar) y encima del pie, estrella en el logotipo, destellos dorados en la
   primera pantalla y felicitación en el pie. La guirnalda está en `navidad/` y se genera con `python3 herramientas/guirnalda.py`
   (carpeta que no se publica). Para verla fuera de fechas: `?navidad`.
-  Respeta «reducir movimiento». Página nueva de app = enlazar `/comun.css` y `/js/comun.js` y poner el botón `.wa`.
+  Respeta «reducir movimiento». Página nueva de app = enlazar `/comun.css` y `/js/comun.js` y poner el botón `.boton-wa`.
+- **Botón de cabecera**: «Pide presupuesto» (en móvil, «Presupuesto»), que lleva al configurador `#configurador`. El contacto rápido es WhatsApp.
 - **Caché**: `comun.css`, `js/comun.js` y las imágenes de `navidad/` llevan `?v=AAAAMMDDx`. Al cambiarlos, subir ese número en todas
   las páginas y en `comun.css`; si no, los navegadores pueden seguir enseñando la versión anterior.
 - **Precio orientativo**: «Webs desde 39 €/mes» tras los servicios de la portada, con letra pequeña (orientativo, IVA no incluido,
