@@ -54,7 +54,7 @@ sitemap.xml robots.txt og.png favicon.svg favicon-firma.png CNAME _redirects
   en la portada y en `/cuaderna/` (clase `btn-play`, icono de triángulo propio, no el logotipo de Google). El navegador queda como segunda opción.
 - **WhatsApp**: botón flotante `.boton-wa` con la mascota propia de Astillero. En Navidad es la ilustración `mascota-navidad.webp` (recortada
   de la imagen que hizo Astillero con `python3 herramientas/mascota.py ORIGINAL.jpg`, que genera también `mascota-navidad-guino.webp`;
-  guiña cada pocos segundos, se balancea y salta al pasar el ratón); el resto del año, el dibujo vectorial (bocadillo verde que guiña y saluda;
+  guiña con la boca cerrada y sonriendo cada pocos segundos, se balancea y salta al pasar el ratón); el resto del año, el dibujo vectorial (bocadillo verde que guiña y saluda;
   `.wa` ya lo usa la portada para otra cosa). Enlace `wa.me/34722572351` con un mensaje inicial distinto por página, en la portada y en las
   páginas de las apps, y el número en la sección de contacto y en el menú móvil de la portada. No va en las demos ni en los textos legales.
 - **Navidad**: `js/comun.js` pone la clase `.navidad` del 1 de diciembre al 6 de enero (se quita sola): guirnalda de pino con lazos, piñas,
