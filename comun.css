@@ -25,6 +25,17 @@
 @keyframes waGuino{0%,86%,96%,100%{opacity:0}88%,94%{opacity:1}}
 @keyframes waOjo{0%,86%,96%,100%{opacity:1}88%,94%{opacity:0}}
 .boton-wa:hover .wa-mano{animation-duration:1.6s}
+/* en Navidad, la mascota es la ilustración (mascota-navidad.webp); el resto del año, el dibujo vectorial */
+.wa-foto{display:none;width:120px;height:120px;flex:none;filter:drop-shadow(0 12px 12px rgba(10,21,34,.3));transform-origin:50% 92%;
+  animation:waBalanceo 4.8s ease-in-out infinite;transition:transform .3s cubic-bezier(.2,.8,.3,1.4)}
+.navidad .wa-foto{display:block}
+.navidad .wa-mascota{display:none}
+@keyframes waBalanceo{0%,100%{transform:rotate(0) translateY(0)}20%{transform:rotate(-4deg) translateY(-2px)}40%{transform:rotate(3deg) translateY(0)}60%{transform:rotate(-2deg) translateY(-1px)}80%{transform:rotate(0) translateY(0)}}
+.boton-wa:hover .wa-foto,.boton-wa:focus-visible .wa-foto{animation:waSalto .7s ease-out}
+@keyframes waSalto{0%{transform:translateY(0) scale(1)}35%{transform:translateY(-10px) scale(1.06,1.04) rotate(-3deg)}70%{transform:translateY(0) scale(1.04,.97)}100%{transform:translateY(0) scale(1.05)}}
+.boton-wa:focus-visible .wa-foto{filter:drop-shadow(0 0 6px var(--accent))}
+@media (max-width:760px){.wa-foto{width:96px;height:96px}}
+@media (prefers-reduced-motion: reduce){.wa-foto{animation:none;transition:none}.boton-wa:hover .wa-foto{animation:none}}
 /* el gorrito solo en Navidad */
 .wa-gorro{display:none}
 .navidad .wa-gorro{display:inline}
@@ -50,9 +61,9 @@ footer{padding-bottom:calc(126px + env(safe-area-inset-bottom,0px))}
 @media (max-width:760px){.navidad header.top{--gw:360px;--gh:72px}}
 .navidad header.top::before,.navidad header.top::after,.navidad .luces-b{content:"";position:absolute;left:0;right:0;top:calc(100% - 14px);height:var(--gh);pointer-events:none;
   background-repeat:repeat-x;background-size:var(--gw) var(--gh);background-position:center top}
-.navidad header.top::before{background-image:url("/navidad/guirnalda.svg?v=20261206f");filter:drop-shadow(0 6px 8px rgba(0,0,0,.18))}
-.navidad header.top::after{background-image:url("/navidad/luces-a.svg?v=20261206f");animation:luzA 2.8s ease-in-out infinite}
-.navidad .luces-b{background-image:url("/navidad/luces-b.svg?v=20261206f");animation:luzB 2.8s ease-in-out infinite}
+.navidad header.top::before{background-image:url("/navidad/guirnalda.svg?v=20261206g");filter:drop-shadow(0 6px 8px rgba(0,0,0,.18))}
+.navidad header.top::after{background-image:url("/navidad/luces-a.svg?v=20261206g");animation:luzA 2.8s ease-in-out infinite}
+.navidad .luces-b{background-image:url("/navidad/luces-b.svg?v=20261206g");animation:luzB 2.8s ease-in-out infinite}
 @keyframes luzA{0%,100%{opacity:1}50%{opacity:.35}}
 @keyframes luzB{0%,100%{opacity:.35}50%{opacity:1}}
 /* al bajar por la página, la guirnalda se recoge un poco para no tapar el contenido */
@@ -63,8 +74,8 @@ footer{padding-bottom:calc(126px + env(safe-area-inset-bottom,0px))}
 @media (max-width:760px){.navidad main{padding-top:20px}}
 /* la misma guirnalda encima del pie */
 .navidad footer{position:relative;overflow:visible}
-.navidad footer::before{content:"";position:absolute;left:0;right:0;top:-16px;height:96px;pointer-events:none;background:url("/navidad/guirnalda.svg?v=20261206f") repeat-x center top/480px 96px}
-.navidad footer::after{content:"";position:absolute;left:0;right:0;top:-16px;height:96px;pointer-events:none;background:url("/navidad/luces-a.svg?v=20261206f") repeat-x center top/480px 96px;animation:luzA 2.8s ease-in-out infinite}
+.navidad footer::before{content:"";position:absolute;left:0;right:0;top:-16px;height:96px;pointer-events:none;background:url("/navidad/guirnalda.svg?v=20261206g") repeat-x center top/480px 96px}
+.navidad footer::after{content:"";position:absolute;left:0;right:0;top:-16px;height:96px;pointer-events:none;background:url("/navidad/luces-a.svg?v=20261206g") repeat-x center top/480px 96px;animation:luzA 2.8s ease-in-out infinite}
 @media (max-width:760px){.navidad footer::before,.navidad footer::after{height:72px;background-size:360px 72px}}
 .navidad footer .felicitacion{margin-top:58px}
 
