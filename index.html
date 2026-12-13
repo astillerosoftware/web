@@ -129,7 +129,13 @@ nav.menu a.activo::after{transform:scaleX(1)}
 .icono:hover{border-color:var(--fg)}
 .icono svg{width:18px;height:18px}
 .acciones .btn{display:none;padding:12px 18px}
-@media (min-width:960px){nav.menu{display:flex}.acciones .btn{display:inline-flex}#bMenu{display:none}}
+.llamar{color:var(--accent);border-color:var(--accent);text-decoration:none}
+.llamar span{display:none}
+.llamar:hover{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+@media (min-width:1440px){.llamar{width:auto;padding:0 16px 0 13px;display:inline-flex;gap:8px;border-radius:999px;font-weight:600;font-size:14px;white-space:nowrap}.llamar span{display:inline}}
+@media (min-width:1060px){nav.menu{display:flex}.acciones .btn{display:inline-flex}#bMenu{display:none}}
+nav.menu a,.acciones .btn{white-space:nowrap}
+@media (min-width:1060px) and (max-width:1199px){nav.menu a{padding:10px 8px;font-size:14px}nav.menu a::after{left:8px;right:8px}.acciones .btn{padding:11px 14px}}
 
 /* menú móvil */
 .movil{position:fixed;inset:0;z-index:80;background:var(--bg);display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 14px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 24px) max(16px,env(safe-area-inset-left,0px));clip-path:circle(0 at calc(100% - 38px) 38px);transition:clip-path .55s cubic-bezier(.7,0,.2,1);visibility:hidden}
@@ -555,6 +561,7 @@ img{max-width:100%}
       <a href="#preguntas">Preguntas</a>
     </nav>
     <div class="acciones">
+      <a class="icono llamar" href="tel:+34722572351" aria-label="Llamar al 722 57 23 51"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.5h3l1.5 4-2 1.3a11 11 0 0 0 6.1 6.1l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/></svg><span>722 57 23 51</span></a>
       <button class="icono" id="bTema" aria-label="Cambiar entre tema claro y oscuro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
       <a class="btn btn-1" href="#configurador"><span class="t-largo">Pide presupuesto</span><span class="t-corto">Presupuesto</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <button class="icono" id="bMenu" aria-label="Abrir menú" aria-expanded="false" aria-controls="movil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h16M4 16h16"/></svg></button>
@@ -575,7 +582,7 @@ img{max-width:100%}
     <li><a href="#configurador"><span>05</span>Tu proyecto</a></li>
     <li><a href="#contacto"><span>06</span>Contacto</a></li>
   </ol>
-  <div class="pie"><span class="mono">Escríbenos</span><span>hola@astillerosoftware.es</span><a href="https://wa.me/34722572351?text=Hola%2C%20vengo%20de%20la%20web%20de%20Astillero%20Software%20y%20quer%C3%ADa%20consultaros%20una%20cosa." target="_blank" rel="noopener" style="color:inherit">WhatsApp · +34 722 57 23 51</a></div>
+  <div class="pie"><span class="mono">Escríbenos</span><span>hola@astillerosoftware.es</span><a href="tel:+34722572351" style="color:inherit">Llamar · 722 57 23 51</a><a href="https://wa.me/34722572351?text=Hola%2C%20vengo%20de%20la%20web%20de%20Astillero%20Software%20y%20quer%C3%ADa%20consultaros%20una%20cosa." target="_blank" rel="noopener" style="color:inherit">WhatsApp · +34 722 57 23 51</a></div>
 </div>
 
 <main id="inicio">
@@ -800,13 +807,13 @@ img{max-width:100%}
               <div class="navg-cinta"></div>
               <div class="navg-cab"><b>VALDEHIERRO</b><em>Hacer un encargo</em></div>
               <div class="navg-hero">
-                <img src="https://images.unsplash.com/photo-1653751749028-d071e5209218?auto=format&fit=crop&w=1000&q=60" alt="" loading="lazy">
+                <img src="https://images.unsplash.com/photo-1653751749028-d071e5209218?auto=format&fit=crop&w=1000&q=60" alt="Portada de la web de demostración de Carnes Valdehierro" loading="lazy">
                 <p>Cerdo · Cordero · Ternera</p><strong>Carne para quien vive de ella.</strong>
               </div>
               <div class="navg-pie">
-                <figure><img src="https://images.unsplash.com/photo-1611059263765-f57653f3bba3?auto=format&fit=crop&w=300&h=225&q=60" alt="" loading="lazy"><figcaption>Cerdo</figcaption></figure>
-                <figure><img src="https://images.unsplash.com/photo-1692106914421-e04e1066bd62?auto=format&fit=crop&w=300&h=225&q=60" alt="" loading="lazy"><figcaption>Cordero</figcaption></figure>
-                <figure><img src="https://images.unsplash.com/photo-1788178941299-b206d3f4c4c6?auto=format&fit=crop&w=300&h=225&q=60" alt="" loading="lazy"><figcaption>Ternera</figcaption></figure>
+                <figure><img src="https://images.unsplash.com/photo-1611059263765-f57653f3bba3?auto=format&fit=crop&w=300&h=225&q=60" alt="Carne de cerdo" loading="lazy"><figcaption>Cerdo</figcaption></figure>
+                <figure><img src="https://images.unsplash.com/photo-1692106914421-e04e1066bd62?auto=format&fit=crop&w=300&h=225&q=60" alt="Carne de cordero" loading="lazy"><figcaption>Cordero</figcaption></figure>
+                <figure><img src="https://images.unsplash.com/photo-1788178941299-b206d3f4c4c6?auto=format&fit=crop&w=300&h=225&q=60" alt="Carne de ternera" loading="lazy"><figcaption>Ternera</figcaption></figure>
               </div>
             </div>
           </a>
@@ -829,13 +836,13 @@ img{max-width:100%}
               <div class="navg-cinta"></div>
               <div class="navg-cab"><b><svg width="20" height="20" viewBox="0 0 48 48"><rect width="48" height="48" rx="14" fill="#162437"/><path d="M24 11v26M11 24h26" stroke="#4FB6D3" stroke-width="5.5" stroke-linecap="round"/></svg>Policlínica Vereda</b><em>Pedir cita</em></div>
               <div class="navg-hero">
-                <img src="https://images.unsplash.com/photo-1758691463203-cce9d415b2b5?auto=format&fit=crop&w=1000&h=600&q=60" alt="" loading="lazy">
+                <img src="https://images.unsplash.com/photo-1758691463203-cce9d415b2b5?auto=format&fit=crop&w=1000&h=600&q=60" alt="Portada de la web de demostración de Policlínica Vereda" loading="lazy">
                 <p>Especialidades · Dental · Fisio · Estética</p><strong>Más de 30 años cuidando la salud de tu familia.</strong>
               </div>
               <div class="navg-pie">
-                <figure><img src="https://images.unsplash.com/photo-1722586663955-2f96a4c1f255?auto=format&fit=crop&w=300&h=225&q=60" alt="" loading="lazy"><figcaption>Odontología</figcaption></figure>
-                <figure><img src="https://images.unsplash.com/photo-1777445374290-eedda5be8e5b?auto=format&fit=crop&w=300&h=225&q=60" alt="" loading="lazy"><figcaption>TAC dental</figcaption></figure>
-                <figure><img src="https://images.unsplash.com/photo-1706353399656-210cca727a33?auto=format&fit=crop&w=300&h=225&q=60" alt="" loading="lazy"><figcaption>Fisioterapia</figcaption></figure>
+                <figure><img src="https://images.unsplash.com/photo-1722586663955-2f96a4c1f255?auto=format&fit=crop&w=300&h=225&q=60" alt="Odontología" loading="lazy"><figcaption>Odontología</figcaption></figure>
+                <figure><img src="https://images.unsplash.com/photo-1777445374290-eedda5be8e5b?auto=format&fit=crop&w=300&h=225&q=60" alt="TAC dental" loading="lazy"><figcaption>TAC dental</figcaption></figure>
+                <figure><img src="https://images.unsplash.com/photo-1706353399656-210cca727a33?auto=format&fit=crop&w=300&h=225&q=60" alt="Fisioterapia" loading="lazy"><figcaption>Fisioterapia</figcaption></figure>
               </div>
             </div>
           </a>
@@ -858,7 +865,7 @@ img{max-width:100%}
               <div class="navg-cinta"></div>
               <div class="navg-cab"><b><svg width="20" height="20" viewBox="0 0 48 48"><rect width="48" height="48" fill="#FFC400"/><circle cx="15" cy="33" r="7.5" fill="none" stroke="#0E0F11" stroke-width="4"/><circle cx="33" cy="15" r="5" fill="none" stroke="#0E0F11" stroke-width="4"/><path d="M20 28L29.5 18.5" stroke="#0E0F11" stroke-width="7" stroke-linecap="round"/></svg>BIELA</b><em>Pedir cita</em></div>
               <div class="navg-hero">
-                <img src="https://images.unsplash.com/photo-1602932365975-18086e1491b4?auto=format&fit=crop&w=1000&h=600&q=60" alt="" loading="lazy">
+                <img src="https://images.unsplash.com/photo-1602932365975-18086e1491b4?auto=format&fit=crop&w=1000&h=600&q=60" alt="Portada de la web de demostración de Talleres Biela" loading="lazy">
                 <p>Mecánica · Diagnosis · Repuestos</p><strong>Tu coche, a punto.<i>Sin sorpresas.</i></strong>
               </div>
               <div class="navg-pie">
@@ -888,7 +895,7 @@ img{max-width:100%}
               <div class="navg-cab"><b><svg width="20" height="20" viewBox="0 0 48 48"><circle cx="24" cy="24" r="23" fill="#1E2A1F"/><path d="M24 9c5 6 8 10 8 15a8 8 0 0 1-16 0c0-5 3-9 8-15z" fill="#C89B3C"/></svg>Casa Jaralta</b><em>Reservar</em></div>
               <div class="navg-hero">
                 <div><p>Taberna serrana · Carta por QR</p><strong>Lo de siempre, <i>bien hecho</i></strong></div>
-                <img src="/referencias/casa-jaralta/qr-carta.svg" alt="" loading="lazy">
+                <img src="/referencias/casa-jaralta/qr-carta.svg" alt="Código QR que abre la carta de la demostración de Casa Jaralta" loading="lazy">
               </div>
               <div class="navg-pie">
                 <figure><figcaption>Jamón de bellota<small>22,00 € · Gluten</small></figcaption></figure>
@@ -1034,6 +1041,7 @@ img{max-width:100%}
         </div>
         <div class="via">
           <div class="linea"><span class="mono">Correo</span><b id="correo">hola@astillerosoftware.es</b><button class="copiar" data-copiar="correo">Copiar</button></div>
+          <div class="linea"><span class="mono">Teléfono</span><b><a href="tel:+34722572351">722 57 23 51</a></b></div>
           <div class="linea"><span class="mono">WhatsApp</span><b><a href="https://wa.me/34722572351?text=Hola%2C%20vengo%20de%20la%20web%20de%20Astillero%20Software%20y%20quer%C3%ADa%20consultaros%20una%20cosa." target="_blank" rel="noopener" style="color:inherit">+34 722 57 23 51</a></b></div>
           <div class="linea"><span class="mono">Dónde</span><b>Desde la Sierra de Huelva · para toda España</b></div>
         </div>
@@ -1080,7 +1088,7 @@ img{max-width:100%}
 <div class="toast" id="toast" role="status"></div>
 
 <script src="/js/portada.js"></script>
-<a class="boton-wa" href="https://wa.me/34722572351?text=Hola%2C%20vengo%20de%20la%20web%20de%20Astillero%20Software%20y%20quer%C3%ADa%20consultaros%20una%20cosa." target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp al +34 722 57 23 51"><span class="wa-globo" aria-hidden="true">¿Hablamos por WhatsApp?</span><span class="wa-fotos"><img class="wa-foto" src="/mascota-navidad.webp?v=20261207b" alt="" width="120" height="120" decoding="async"><img class="wa-foto wa-foto-guino" src="/mascota-navidad-guino.webp?v=20261207b" alt="" width="120" height="120" decoding="async"><img class="wa-foto wa-foto-mano" src="/mascota-navidad-mano.webp?v=20261207b" alt="" width="120" height="120" decoding="async"></span><svg class="wa-mascota" viewBox="0 0 120 120" aria-hidden="true">
+<a class="boton-wa" href="https://wa.me/34722572351?text=Hola%2C%20vengo%20de%20la%20web%20de%20Astillero%20Software%20y%20quer%C3%ADa%20consultaros%20una%20cosa." target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp al +34 722 57 23 51"><span class="wa-globo" aria-hidden="true">¿Hablamos por WhatsApp?</span><span class="wa-fotos"><img class="wa-foto" src="/mascota-navidad.webp?v=20261207b" alt="Mascota de Astillero Software" width="120" height="120" decoding="async"><img class="wa-foto wa-foto-guino" src="/mascota-navidad-guino.webp?v=20261207b" alt="La mascota guiña un ojo" width="120" height="120" decoding="async"><img class="wa-foto wa-foto-mano" src="/mascota-navidad-mano.webp?v=20261207b" alt="La mascota saluda con la mano" width="120" height="120" decoding="async"></span><svg class="wa-mascota" viewBox="0 0 120 120" aria-hidden="true">
 <defs>
 <radialGradient id="wmCuerpo" cx=".34" cy=".3" r=".9"><stop offset="0" stop-color="#8CF5B4"/><stop offset=".22" stop-color="#46DA80"/><stop offset=".62" stop-color="#1DA955"/><stop offset="1" stop-color="#0B5F2D"/></radialGradient>
 <radialGradient id="wmPie" cx=".4" cy=".25" r=".85"><stop offset="0" stop-color="#5BE592"/><stop offset=".6" stop-color="#1B9C4E"/><stop offset="1" stop-color="#0B5F2D"/></radialGradient>

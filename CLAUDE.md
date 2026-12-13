@@ -62,6 +62,9 @@ sitemap.xml robots.txt og.png favicon.svg favicon-firma.png CNAME _redirects
   primera pantalla y felicitación en el pie. La guirnalda está en `navidad/` y se genera con `python3 herramientas/guirnalda.py`
   (carpeta que no se publica). Para verla fuera de fechas: `?navidad`.
   Respeta «reducir movimiento». Página nueva de app = enlazar `/comun.css` y `/js/comun.js` y poner el botón `.boton-wa`.
+- **Teléfono**: enlace de llamada `tel:+34722572351` en la cabecera de la portada (`.llamar`: icono; con el número a partir de 1440 px),
+  en el menú móvil y en la sección de contacto. El menú completo de la cabecera sale desde 1060 px (antes, el botón de menú).
+- **Imágenes**: todas con texto alternativo (`alt`) que diga qué se ve; la auditoría del portal cuenta como fallo las que no lo llevan.
 - **Botón de cabecera**: «Pide presupuesto» (en móvil, «Presupuesto»), que lleva al configurador `#configurador`. El contacto rápido es WhatsApp.
 - **Caché**: `comun.css`, `js/comun.js` y las imágenes de `navidad/` llevan `?v=AAAAMMDDx`. Al cambiarlos, subir ese número en todas
   las páginas y en `comun.css`; si no, los navegadores pueden seguir enseñando la versión anterior.
